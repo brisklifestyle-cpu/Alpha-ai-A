@@ -8,6 +8,7 @@ import android.net.Uri
 import android.provider.Settings
 import org.json.JSONArray
 import org.json.JSONObject
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
