@@ -66,8 +66,8 @@ fun ContactIntegrationScreen() {
 
     LaunchedEffect(hasPermission) { if (hasPermission) searchContacts(query) }
 
-    Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("CONTACTS & CALL", color = Color(0xFF00A86B), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+    Column(Modifier.fillMaxSize().background(Color.Black).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text("CONTACTS & CALL", color = Color(0xFFE32636), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         Text("Contacts থেকে নম্বর খুঁজে Phone Dialer-এ কল প্রস্তুত করুন।", color = Color.LightGray)
         if (!hasPermission) {
             Button(onClick = { permissionLauncher.launch(Manifest.permission.READ_CONTACTS) }) {
