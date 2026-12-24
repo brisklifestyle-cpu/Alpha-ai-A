@@ -293,65 +293,113 @@ private fun DashboardHome(hasApiKey: Boolean, onNavigate: (String) -> Unit) {
         DashboardTile("Phone Manager", "Apps & Contacts", Icons.Default.PhoneAndroid, "Contacts"),
         DashboardTile("Backup & Clone", "Backup & Restore", Icons.Default.Security, "Clone"),
         DashboardTile("Social Manager", "Social Apps", Icons.Default.Forum, "Social"),
-        DashboardTile("Connect Center", "Devices & Services", Icons.Default.Link, "Devices")
+        DashboardTile("Connect Center", "Devices & Services", Icons.Default.Link, "Devices"),
+        DashboardTile("Caller Manager", "Calls & Spam Alerts", Icons.Default.Call, "Caller")
     )
-    val neon = listOf(
-        Color(0xFF16C8FF), Color(0xFFE52BFF), Color(0xFFFF3030), Color(0xFF9BFF32),
-        Color(0xFFB45CFF), Color(0xFF00D8C8), Color(0xFFFFB52E), Color(0xFF26C6DA)
+    val quick = listOf(
+        Triple("Turn on TV", Icons.Default.Power, "TV"),
+        Triple("Play Music", Icons.Default.MusicNote, "Sound"),
+        Triple("Open YouTube", Icons.Default.PlayCircle, "AI Chat"),
+        Triple("Show Battery", Icons.Default.BatteryFull, "Contacts"),
+        Triple("Call Someone", Icons.Default.Call, "Caller"),
+        Triple("More…", Icons.Default.MoreHoriz, "Devices")
     )
-    Box(Modifier.fillMaxSize()) {
-        EarthSpaceBackdrop()
+    Box(Modifier.fillMaxSize().background(Color.Black)) {
         LazyColumn(
-            Modifier.fillMaxSize().padding(horizontal = 12.dp),
-            contentPadding = PaddingValues(top = 12.dp, bottom = 18.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
+            Modifier.fillMaxSize().padding(horizontal = 14.dp),
+            contentPadding = PaddingValues(top = 18.dp, bottom = 22.dp),
+            verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
             item {
-                Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Icon(Icons.Default.ChangeHistory, null, tint = Red, modifier = Modifier.size(62.dp))
-                    Text("Alpha AI", color = White, fontSize = 29.sp, fontWeight = FontWeight.ExtraBold)
-                    Text("Devil Breath", color = Red, fontSize = 17.sp, fontWeight = FontWeight.Bold)
-                    Text("YOUR SMART AI CONTROL CENTER", color = White.copy(alpha = 0.78f), fontSize = 9.sp, letterSpacing = 1.3.sp)
+                Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                    Surface(
+                        modifier = Modifier.size(118.dp),
+                        shape = RoundedCornerShape(60.dp),
+                        color = Color(0xFF12060A),
+                        border = androidx.compose.foundation.BorderStroke(3.dp, Red)
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(Icons.Default.SmartToy, null, tint = Red, modifier = Modifier.size(72.dp))
+                        }
+                    }
+                    Text("Hello! I'm Devil Breath", color = White, fontSize = 23.sp, fontWeight = FontWeight.Bold)
+                    Text("How can I help you today?", color = Muted, fontSize = 15.sp)
+                    Text(if (hasApiKey) "● ONLINE" else "● READY", color = Color(0xFF00E676), fontSize = 10.sp, fontWeight = FontWeight.Bold)
                 }
             }
             item {
-                Surface(
-                    onClick = { onNavigate("Voice") },
-                    color = Color(0xD9090508),
-                    shape = RoundedCornerShape(28.dp),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF9E1725)),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
-                        Icon(Icons.Default.GraphicEq, null, tint = Red, modifier = Modifier.size(36.dp))
-                        Spacer(Modifier.width(12.dp))
-                        Column {
-                            Text("Hey Devil", color = White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                            Text("Tap to Speak", color = White.copy(alpha = 0.72f), fontSize = 11.sp)
-                        }
-                        Spacer(Modifier.weight(1f))
-                        Text(if (hasApiKey) "ONLINE" else "READY", color = Color(0xFF00E676), fontSize = 10.sp, fontWeight = FontWeight.Bold)
-                    }
-                }
-            }
-            item { Text("SMART CONTROL MODULES", color = White, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.1.sp) }
-            items(tiles.chunked(2)) { group ->
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-                    group.forEach { tile ->
-                        val tint = neon[tiles.indexOf(tile).coerceIn(0, neon.lastIndex)]
-                        Surface(
-                            onClick = { onNavigate(tile.destination) },
-                            modifier = Modifier.weight(1f).height(104.dp),
-                            color = Color(0xD9090A10),
-                            shape = RoundedCornerShape(15.dp),
-                            border = androidx.compose.foundation.BorderStroke(1.dp, tint.copy(alpha = 0.62f))
-                        ) {
-                            Column(Modifier.fillMaxSize().padding(horizontal = 3.dp, vertical = 9.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(7.dp)) {
-                                Icon(tile.icon, null, tint = tint, modifier = Modifier.size(29.dp))
-                                Text(tile.title, color = White, fontSize = 9.sp, fontWeight = FontWeight.SemiBold, maxLines = 2, lineHeight = 11.sp)
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    quick.chunked(3).forEach { group ->
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            group.forEach { (label, icon, destination) ->
+                                Surface(
+                                    onClick = { onNavigate(destination) },
+                                    modifier = Modifier.weight(1f).height(58.dp),
+                                    color = Color(0xFF111116),
+                                    shape = RoundedCornerShape(28.dp),
+                                    border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF34343D))
+                                ) {
+                                    Row(Modifier.fillMaxSize().padding(horizontal = 7.dp), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+                                        Icon(icon, null, tint = Red, modifier = Modifier.size(17.dp))
+                                        Spacer(Modifier.width(5.dp))
+                                        Text(label, color = White, fontSize = 10.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                                    }
+                                }
                             }
                         }
                     }
+                }
+            }
+            item {
+                Canvas(Modifier.fillMaxWidth().height(78.dp)) {
+                    val heights = listOf(4,8,5,18,32,14,25,44,19,31,58,84,46,26,13,8,5,12,20,34,18,10,5,3)
+                    val gap = size.width / (heights.size * 1.6f)
+                    heights.forEachIndexed { index, h ->
+                        val x = gap * (index + 0.8f)
+                        val half = h.dp.toPx() / 2f
+                        drawLine(Color(0xFFFF2638).copy(alpha = 0.9f), Offset(x, size.height/2-half), Offset(x, size.height/2+half), strokeWidth = 3.5f)
+                    }
+                }
+            }
+            item {
+                Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Surface(
+                        onClick = { onNavigate("Voice") },
+                        modifier = Modifier.size(126.dp),
+                        shape = RoundedCornerShape(70.dp),
+                        color = Color(0xFF19070C),
+                        border = androidx.compose.foundation.BorderStroke(3.dp, Red),
+                        shadowElevation = 18.dp
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(Icons.Default.Mic, "Tap to Speak", tint = White, modifier = Modifier.size(58.dp))
+                        }
+                    }
+                    Text("Tap to Speak", color = White, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Permission-based voice control", color = Muted, fontSize = 11.sp)
+                }
+            }
+            item {
+                Text("ALPHA AI CONTROL CENTER", color = Red, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.5.sp)
+            }
+            items(tiles.chunked(3)) { group ->
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+                    group.forEach { tile ->
+                        Surface(
+                            onClick = { onNavigate(tile.destination) },
+                            modifier = Modifier.weight(1f).height(112.dp),
+                            color = Color(0xFF101014),
+                            shape = RoundedCornerShape(16.dp),
+                            border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF3A2028))
+                        ) {
+                            Column(Modifier.fillMaxSize().padding(7.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                                Icon(tile.icon, null, tint = Red, modifier = Modifier.size(31.dp))
+                                Spacer(Modifier.height(7.dp))
+                                Text(tile.title, color = White, fontSize = 10.sp, fontWeight = FontWeight.SemiBold, maxLines = 2, lineHeight = 12.sp)
+                            }
+                        }
+                    }
+                    repeat(3 - group.size) { Spacer(Modifier.weight(1f)) }
                 }
             }
         }
