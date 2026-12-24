@@ -125,7 +125,7 @@ fun SoundControlScreen() {
         onDispose { runCatching { systemEq?.release() } }
     }
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+    Column(Modifier.fillMaxSize().background(Color.Black).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Text("ALPHA INTERNATIONAL SOUND EXPERIENCE", color = Color(0xFFE32636), style = MaterialTheme.typography.titleLarge)
         Text("একটি আলাদা listening studio—এক ট্যাপে সাউন্ড মোড, নিজের EQ প্রোফাইল এবং স্পিকার সংযোগের অবস্থা।", color = Color.LightGray)
 
