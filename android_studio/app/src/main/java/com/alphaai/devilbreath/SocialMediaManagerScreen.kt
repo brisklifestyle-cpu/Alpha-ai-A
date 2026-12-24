@@ -62,12 +62,12 @@ fun SocialMediaManagerScreen() {
         }
     }
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+        Modifier.fillMaxSize().background(Color.Black).verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text("SOCIAL MEDIA MANAGER", color = Color(0xFFE32636), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         Text("সোশ্যাল অ্যাপ, পোস্টের খসড়া এবং Android app management এক জায়গায়।", color = Color.White)
-        Card(colors = CardDefaults.cardColors(containerColor = Color(0xFF171717))) {
+        Card(colors = CardDefaults.cardColors(containerColor = Color(0xFF101014))) {
             Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("POST COMPOSER", color = Color(0xFFE32636), fontWeight = FontWeight.Bold)
                 OutlinedTextField(caption, { caption = it }, Modifier.fillMaxWidth(), minLines = 4, placeholder = { Text("আপনার পোস্টের ক্যাপশন লিখুন...") })
