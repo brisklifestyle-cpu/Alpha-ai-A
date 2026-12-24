@@ -28,10 +28,10 @@ fun CallerIntegrationScreen() {
         }
     }
     Column(
-        Modifier.fillMaxSize().padding(20.dp),
+        Modifier.fillMaxSize().background(Color.Black).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        Text("CALLER INTEGRATION", color = Color(0xFF00A86B), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        Text("CALLER INTEGRATION", color = Color(0xFFE32636), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         Card(colors = CardDefaults.cardColors(containerColor = Color(0xFF171717)), shape = RoundedCornerShape(18.dp)) {
             Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text("TRUECALLER", color = Color(0xFF00A86B), fontWeight = FontWeight.Bold)
