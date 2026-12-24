@@ -12,6 +12,7 @@ import android.provider.DocumentsContract
 import android.provider.OpenableColumns
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -42,7 +43,7 @@ import java.util.zip.ZipInputStream
 import java.util.zip.ZipOutputStream
 
 private val CloneRed = Color(0xFFE32636)
-private val ClonePanel = Color(0xFF171717)
+private val ClonePanel = Color(0xFF101014)
 
 @Composable
 fun PhoneCloneScreen() {
@@ -125,7 +126,7 @@ fun PhoneCloneScreen() {
         }
     }
 
-    Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(Modifier.fillMaxSize().background(Color.Black).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("FULL PHONE CLONE", color = CloneRed, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         Text("অনুমোদিত ডেটার encrypted backup ও restore", color = Color.LightGray)
         Card(colors = CardDefaults.cardColors(containerColor = ClonePanel)) {
