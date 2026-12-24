@@ -5,6 +5,7 @@ import android.content.Intent
 import android.media.AudioDeviceInfo
 import android.media.AudioManager
 import android.media.audiofx.Equalizer
+import android.view.KeyEvent
 import android.provider.Settings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -80,6 +81,12 @@ fun SoundControlScreen() {
         }
         routeChecked = true
         currentVolume = audio.getStreamVolume(stream)
+    }
+
+    fun sendMediaKey(keyCode: Int) {
+        val now = android.os.SystemClock.uptimeMillis()
+        audio.dispatchMediaKeyEvent(KeyEvent(now, now, KeyEvent.ACTION_DOWN, keyCode, 0))
+        audio.dispatchMediaKeyEvent(KeyEvent(now, now, KeyEvent.ACTION_UP, keyCode, 0))
     }
 
     fun saveProfile() {
@@ -165,6 +172,13 @@ fun SoundControlScreen() {
                 }
                 Text(soundPresets.firstOrNull { it.name == selectedPreset }?.description ?: "Custom listening profile", color = Color.LightGray)
                 Text("Selected profile: $selectedPreset", color = Color.White, style = MaterialTheme.typography.labelLarge)
+                Text("MEDIA CONTROLS • PHONE-PAIRED SPEAKER", color = Color(0xFFE32636), style = MaterialTheme.typography.titleSmall)
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedButton(onClick = { sendMediaKey(KeyEvent.KEYCODE_MEDIA_PREVIOUS) }, modifier = Modifier.weight(1f)) { Text("Previous") }
+                    Button(onClick = { sendMediaKey(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE) }, modifier = Modifier.weight(1f), colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE32636))) { Text("Play / Pause") }
+                    OutlinedButton(onClick = { sendMediaKey(KeyEvent.KEYCODE_MEDIA_NEXT) }, modifier = Modifier.weight(1f)) { Text("Next") }
+                }
+                Text("এই কন্ট্রোল ফোন থেকে MEGABOOM 3-এ অডিও চালানোর সময় Android Bluetooth media route-এ পাঠানো হয়। TV-তে speaker যুক্ত থাকলে এই ফোনের media key TV playback নিয়ন্ত্রণ করবে না।", color = Color.LightGray, style = MaterialTheme.typography.bodySmall)
                 Text(eqStatus, color = Color(0xFFFFCC80), style = MaterialTheme.typography.bodySmall)
             }
         }
