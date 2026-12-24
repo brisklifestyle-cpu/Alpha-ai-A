@@ -452,25 +452,41 @@ private fun EarthSpaceBackdrop() {
 private fun DashboardDevices(onNavigate: (String) -> Unit) {
     val devices = listOf(
         DashboardTile("Hisense VIDAA TV", "Alif Bedroom TV • 43A6Q", Icons.Default.Tv, "TV"),
-        DashboardTile("ONN Google TV Box", "HDMI-connected streaming box", Icons.Default.Cast, "TV"),
+        DashboardTile("ONN Google TV Box", "HDMI streaming device", Icons.Default.Cast, "TV"),
         DashboardTile("MEGABOOM 3", "Bluetooth audio device", Icons.Default.Speaker, "Sound"),
-        DashboardTile("Sound Studio", "Phone volume & saved sound profiles", Icons.Default.Equalizer, "Sound")
+        DashboardTile("Sound Studio", "EQ & audio profiles", Icons.Default.Equalizer, "Sound")
     )
-    Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(
+        Modifier.fillMaxSize().background(Color.Black).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
         Text("DEVICE CENTER", color = Red, fontWeight = FontWeight.Bold, letterSpacing = 2.sp, fontSize = 18.sp)
-        Text("আপনার ডিভাইসগুলো আলাদা করে নির্বাচন করুন", color = White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-        devices.forEach { device ->
-            Surface(onClick = { onNavigate(device.destination) }, color = Panel, shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
-                Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                    Icon(device.icon, null, tint = Red, modifier = Modifier.size(28.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text(device.title, color = White, fontWeight = FontWeight.SemiBold)
-                        Text(device.subtitle, color = Muted, fontSize = 11.sp)
+        Text("Your connected world", color = White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+        Text("ডিভাইস নির্বাচন করুন • সংযোগের অবস্থা যাচাই করুন", color = Muted, fontSize = 12.sp)
+        devices.chunked(2).forEach { group ->
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                group.forEach { device ->
+                    Surface(
+                        onClick = { onNavigate(device.destination) },
+                        modifier = Modifier.weight(1f).height(126.dp),
+                        color = Color(0xFF101014),
+                        shape = RoundedCornerShape(18.dp),
+                        border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF64202B))
+                    ) {
+                        Column(Modifier.fillMaxSize().padding(12.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                            Icon(device.icon, null, tint = Red, modifier = Modifier.size(32.dp))
+                            Spacer(Modifier.height(8.dp))
+                            Text(device.title, color = White, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
+                            Text(device.subtitle, color = Muted, fontSize = 9.sp, maxLines = 2)
+                        }
                     }
-                    Icon(Icons.Default.ChevronRight, null, tint = Muted)
                 }
+                if (group.size == 1) Spacer(Modifier.weight(1f))
             }
         }
-        Text("TV remote pairing এবং MEGABOOM 3-এর TV-hosted volume control এখনো protocol integration-এর অপেক্ষায়। এখানে কোনো সংযোগ সফল হয়েছে বলে দেখানো হচ্ছে না।", color = Color(0xFFFFCC80), style = MaterialTheme.typography.bodySmall)
+        Text(
+            "TV remote pairing এবং MEGABOOM 3-এর TV-hosted volume control এখনো protocol integration-এর অপেক্ষায়। এখানে কোনো সংযোগ সফল হয়েছে বলে দেখানো হচ্ছে না।",
+            color = Color(0xFFFFCC80), style = MaterialTheme.typography.bodySmall
+        )
     }
 }
