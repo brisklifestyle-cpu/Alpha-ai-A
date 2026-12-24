@@ -153,7 +153,18 @@ private fun AlphaApp(readKey: () -> String, saveKey: (String) -> Unit, askAI: (S
             }
         }) { padding ->
             when (page) {
-                "Home" -> DevilBreathHome { page = it }
+                "Home" -> DevilBreathHome(
+                    onNavigate = { page = it },
+                    onVoiceClick = {
+                        page = "Voice"
+                        val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+                            putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                            putExtra(RecognizerIntent.EXTRA_LANGUAGE, "bn-BD")
+                            putExtra(RecognizerIntent.EXTRA_PROMPT, "Devil Breath শুনছে… আপনার নির্দেশ বলুন")
+                        }
+                        runCatching { voiceLauncher.launch(intent) }
+                    }
+                )
                 "Devices" -> DashboardDevices { page = it }
                 "TV" -> TvControlScreen()
                 "Sound" -> SoundControlScreen()
