@@ -171,7 +171,12 @@ private fun AlphaApp(readKey: () -> String, saveKey: (String) -> Unit, askAI: (S
                 "Social" -> SocialMediaManagerScreen()
                 "Caller" -> CallerIntegrationScreen()
                 "Contacts" -> ContactIntegrationScreen()
-                "Clone" -> PhoneCloneScreen()
+                "Clone" -> DesignModuleScreen("Clone")
+                "Phone" -> DesignModuleScreen("Phone")
+                "WhatsApp" -> DesignModuleScreen("WhatsApp")
+                "Backup" -> DesignModuleScreen("Backup")
+                "SmartHome" -> DesignModuleScreen("SmartHome")
+                "SoundStudio" -> DesignModuleScreen("SoundStudio")
                 "AI Chat", "Voice" -> Column(Modifier.fillMaxSize().padding(padding).padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(if (page == "Voice") "HEY DEVIL • VOICE" else "ALPHA AI CHAT", color = Red, fontWeight = FontWeight.Bold, letterSpacing = 2.sp)
                     if (page == "Voice") {
@@ -297,14 +302,18 @@ private data class DashboardTile(val title: String, val subtitle: String, val ic
 @Composable
 private fun DashboardHome(hasApiKey: Boolean, onNavigate: (String) -> Unit) {
     val tiles = listOf(
-        DashboardTile("AI Assistant", "Devil Breath", Icons.Default.SmartToy, "AI Chat"),
-        DashboardTile("Sound Studio", "International EQ", Icons.Default.Equalizer, "Sound"),
+        DashboardTile("AI Assistant", "Devil Breath", Icons.Default.SmartToy, "Voice"),
+        DashboardTile("Sound Studio", "Audio profiles & EQ", Icons.Default.Equalizer, "SoundStudio"),
         DashboardTile("TV Control", "Hisense • ONN", Icons.Default.Tv, "TV"),
-        DashboardTile("MEGABOOM 3", "Bluetooth Audio", Icons.Default.Speaker, "Sound"),
-        DashboardTile("Phone Manager", "Apps & Contacts", Icons.Default.PhoneAndroid, "Contacts"),
-        DashboardTile("Backup & Clone", "Backup & Restore", Icons.Default.Security, "Clone"),
-        DashboardTile("Social Manager", "Social Apps", Icons.Default.Forum, "Social"),
-        DashboardTile("Connect Center", "Devices & Services", Icons.Default.Link, "Devices"),
+        DashboardTile("MEGABOOM 3", "Bluetooth speaker", Icons.Default.Speaker, "Sound"),
+        DashboardTile("Phone Manager", "Calls & contacts", Icons.Default.PhoneAndroid, "Phone"),
+        DashboardTile("WhatsApp Manager", "Number-wise folders", Icons.Default.Chat, "WhatsApp"),
+        DashboardTile("Backup Center", "Daily • Cloud • Encrypted", Icons.Default.Backup, "Backup"),
+        DashboardTile("Smart Home", "Alif Bedroom TV", Icons.Default.Home, "SmartHome"),
+        DashboardTile("Phone Clone", "Transfer & restore", Icons.Default.Security, "Clone"),
+        DashboardTile("Social Manager", "Social apps", Icons.Default.Forum, "Social"),
+        DashboardTile("Connect Center", "Devices & services", Icons.Default.Link, "Devices"),
+        DashboardTile("Settings", "Preferences & security", Icons.Default.Settings, "Settings"),
         DashboardTile("Caller Manager", "Calls & Spam Alerts", Icons.Default.Call, "Caller")
     )
     val quick = listOf(
