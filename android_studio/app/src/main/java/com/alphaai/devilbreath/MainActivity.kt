@@ -131,7 +131,7 @@ private fun AlphaApp(readKey: () -> String, saveKey: (String) -> Unit, askAI: (S
     }
     MaterialTheme(colorScheme = darkColorScheme(primary = Red, background = Bg, surface = Panel, onSurface = White)) {
         Scaffold(containerColor = Bg, bottomBar = {
-            NavigationBar(containerColor = Color(0xFF101010)) {
+            if (page != "Home") NavigationBar(containerColor = Color(0xFF101010)) {
                 listOf(
                     Triple("Home", Icons.Default.Home, "Home"),
                     Triple("Devices", Icons.Default.Tv, "Devices"),
@@ -153,7 +153,7 @@ private fun AlphaApp(readKey: () -> String, saveKey: (String) -> Unit, askAI: (S
             }
         }) { padding ->
             when (page) {
-                "Home" -> DashboardHome(apiKey.isNotBlank()) { page = it }
+                "Home" -> DevilBreathHome { page = it }
                 "Devices" -> DashboardDevices { page = it }
                 "TV" -> TvControlScreen()
                 "Sound" -> SoundControlScreen()
