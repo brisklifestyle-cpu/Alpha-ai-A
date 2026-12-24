@@ -23,7 +23,7 @@ private val DevilWhite = Color(0xFFF5F5F5)
 
 /** Full-screen home matching the supplied Devil Breath voice-assistant reference. */
 @Composable
-fun DevilBreathHome(onNavigate: (String) -> Unit) {
+fun DevilBreathHome(onNavigate: (String) -> Unit, onVoiceClick: () -> Unit) {
     val quick = listOf(
         Triple("Turn on TV", Icons.Default.Power, "TV"),
         Triple("Play Music", Icons.Default.MusicNote, "Sound"),
@@ -85,10 +85,10 @@ fun DevilBreathHome(onNavigate: (String) -> Unit) {
                     Surface(onClick = { onNavigate("AI Chat") }, modifier = Modifier.size(82.dp), shape = RoundedCornerShape(50), color = Color(0xFF11111A), border = androidx.compose.foundation.BorderStroke(2.dp, Color(0xFF30303A))) {
                         Box(contentAlignment = Alignment.Center) { Icon(Icons.Default.Keyboard, "Keyboard", tint = DevilWhite, modifier = Modifier.size(34.dp)) }
                     }
-                    Surface(onClick = { onNavigate("Voice") }, modifier = Modifier.size(174.dp), shape = RoundedCornerShape(100), color = Color(0xFF18070C), border = androidx.compose.foundation.BorderStroke(4.dp, DevilRed), shadowElevation = 22.dp) {
+                    Surface(onClick = onVoiceClick, modifier = Modifier.size(174.dp), shape = RoundedCornerShape(100), color = Color(0xFF18070C), border = androidx.compose.foundation.BorderStroke(4.dp, DevilRed), shadowElevation = 22.dp) {
                         Box(contentAlignment = Alignment.Center) { Icon(Icons.Default.Mic, "Tap to Speak", tint = DevilWhite, modifier = Modifier.size(78.dp)) }
                     }
-                    Surface(onClick = { onNavigate("Voice") }, modifier = Modifier.size(82.dp), shape = RoundedCornerShape(50), color = Color(0xFF11111A), border = androidx.compose.foundation.BorderStroke(2.dp, Color(0xFF30303A))) {
+                    Surface(onClick = onVoiceClick, modifier = Modifier.size(82.dp), shape = RoundedCornerShape(50), color = Color(0xFF11111A), border = androidx.compose.foundation.BorderStroke(2.dp, Color(0xFF30303A))) {
                         Box(contentAlignment = Alignment.Center) { Icon(Icons.Default.GraphicEq, "Voice mode", tint = DevilWhite, modifier = Modifier.size(36.dp)) }
                     }
                 }
