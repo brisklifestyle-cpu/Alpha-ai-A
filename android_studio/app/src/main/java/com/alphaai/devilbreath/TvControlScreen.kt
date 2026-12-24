@@ -83,7 +83,7 @@ fun TvControlScreen() {
         }
     }
 
-    Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(Modifier.fillMaxSize().background(Color.Black).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("TV CONTROL", color = Color(0xFFE32636), style = MaterialTheme.typography.titleLarge)
         Text("Android TV / Google TV • Local Wi-Fi", color = Color.LightGray)
         Text(status, color = Color.LightGray, style = MaterialTheme.typography.bodyMedium)
